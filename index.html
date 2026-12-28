@@ -38,7 +38,6 @@
       line-height: 1.65;
     }
 
-    /* Звёздный фон */
     #stars-canvas {
       position: fixed;
       inset: 0;
@@ -46,7 +45,79 @@
       pointer-events: none;
     }
 
-    /* Кнопка музыки */
+    /* Декоративные планеты на фоне */
+    .bg-planets {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-planet {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.72;
+      animation: drift 9s ease-in-out infinite;
+    }
+
+    .bg-planet.p1 {
+      width: 84px;
+      height: 84px;
+      top: 12%;
+      left: 5%;
+      background: radial-gradient(circle at 30% 30%, #ffd6a5, #c97b63 70%, #5c2d25 100%);
+      box-shadow: 0 0 28px rgba(255, 214, 165, 0.2);
+      animation-duration: 10s;
+    }
+
+    .bg-planet.p2 {
+      width: 54px;
+      height: 54px;
+      top: 28%;
+      right: 7%;
+      background: radial-gradient(circle at 30% 30%, #a8dadc, #457b9d 75%, #1d3557 100%);
+      animation-delay: -2s;
+      animation-duration: 8s;
+    }
+
+    .bg-planet.p2::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 18px;
+      border: 2px solid rgba(244, 211, 94, 0.45);
+      border-radius: 50%;
+      top: 17px;
+      left: -19px;
+      transform: rotate(-18deg);
+    }
+
+    .bg-planet.p3 {
+      width: 38px;
+      height: 38px;
+      bottom: 24%;
+      left: 9%;
+      background: radial-gradient(circle at 35% 30%, #fae194, #b5838d 85%);
+      animation-delay: -4s;
+    }
+
+    .bg-planet.p4 {
+      width: 106px;
+      height: 106px;
+      bottom: 8%;
+      right: -24px;
+      background: radial-gradient(circle at 30% 25%, #e0b1cb, #5e548e 75%, #231942 100%);
+      opacity: 0.55;
+      animation-delay: -1.5s;
+      animation-duration: 12s;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+
     .music-btn {
       position: fixed;
       top: 18px;
@@ -93,7 +164,6 @@
       50% { transform: scale(1.4); opacity: 0.6; }
     }
 
-    /* Основной контейнер */
     main {
       position: relative;
       z-index: 1;
@@ -103,12 +173,11 @@
       text-align: center;
     }
 
-    /* Планета с шарфом / короной */
     .planet-wrap {
       position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 0 auto 24px;
+      width: 240px;
+      height: 220px;
+      margin: 0 auto 20px;
       animation: float 5s ease-in-out infinite;
     }
 
@@ -119,9 +188,9 @@
 
     .planet-glow {
       position: absolute;
-      inset: -18px;
+      inset: -12px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(244, 211, 94, 0.28) 0%, rgba(244, 211, 94, 0) 70%);
+      background: radial-gradient(circle, rgba(244, 211, 94, 0.24) 0%, rgba(244, 211, 94, 0) 70%);
       pointer-events: none;
     }
 
@@ -167,7 +236,6 @@
       line-height: 1.45;
     }
 
-    /* Карточки */
     .card {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -224,7 +292,6 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    /* Сетка деталей */
     .details-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -259,7 +326,6 @@
       color: var(--gold-soft);
     }
 
-    /* Выделенный блок (Дети и Калта) */
     .highlight-box {
       display: flex;
       flex-direction: column;
@@ -297,7 +363,6 @@
       font-weight: 300;
     }
 
-    /* Кнопки */
     .btn {
       display: inline-block;
       margin-top: 18px;
@@ -332,7 +397,6 @@
       box-shadow: none;
     }
 
-    /* Форма RSVP */
     .rsvp-input {
       width: 100%;
       padding: 12px 16px;
@@ -352,54 +416,88 @@
 
     .footer {
       margin-top: 32px;
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 15px;
+      color: var(--cream);
       letter-spacing: 0.5px;
     }
 
     .footer span {
       color: var(--gold);
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- Анимация звёздного неба -->
   <canvas id="stars-canvas"></canvas>
 
-  <!-- Кнопка музыки -->
+  <div class="bg-planets" aria-hidden="true">
+    <div class="bg-planet p1"></div>
+    <div class="bg-planet p2"></div>
+    <div class="bg-planet p3"></div>
+    <div class="bg-planet p4"></div>
+  </div>
+
   <button id="music-toggle" class="music-btn" aria-label="Включить музыку">
     <span class="music-dot"></span>
     <span id="music-label">Включить музыку</span>
   </button>
 
   <main>
-    <!-- Иллюстрация планеты с короной и звёздами -->
+    <!-- Маленький принц на планете с розой и шарфом -->
     <div class="planet-wrap">
       <div class="planet-glow"></div>
-      <svg viewBox="0 0 200 200" width="190" height="190" xmlns="http://www.w3.org/2000/svg">
-        <!-- Орбита -->
-        <ellipse cx="100" cy="106" rx="88" ry="22" fill="none" stroke="#f4d35e" stroke-opacity="0.35" stroke-width="1.5" transform="rotate(-14 100 106)"/>
-        <!-- Планета -->
+      <svg viewBox="0 0 240 220" width="240" height="220" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="planetGrad" cx="35%" cy="30%" r="70%">
+          <radialGradient id="princePlanet" cx="35%" cy="30%" r="70%">
             <stop offset="0%" stop-color="#fae194"/>
-            <stop offset="55%" stop-color="#d4a33b"/>
+            <stop offset="60%" stop-color="#d4a33b"/>
             <stop offset="100%" stop-color="#6b4e16"/>
           </radialGradient>
+          <radialGradient id="miniPlanet" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffd6a5"/>
+            <stop offset="100%" stop-color="#a85d4b"/>
+          </radialGradient>
         </defs>
-        <circle cx="100" cy="108" r="52" fill="url(#planetGrad)"/>
-        <!-- Кратеры -->
-        <circle cx="78" cy="102" r="9" fill="#9c721f" opacity="0.35"/>
-        <circle cx="122" cy="122" r="12" fill="#825e17" opacity="0.3"/>
-        <circle cx="110" cy="86" r="5" fill="#9c721f" opacity="0.35"/>
-        <!-- Маленькая корона сверху -->
-        <path d="M84 56 L80 39 L92 48 L100 32 L108 48 L120 39 L116 56 Z" fill="#f4d35e" stroke="#fff6d1" stroke-width="1"/>
+
+        <!-- Дополнительные маленькие планеты рядом -->
+        <circle cx="34" cy="54" r="13" fill="url(#miniPlanet)" opacity="0.9"/>
+        <ellipse cx="204" cy="64" rx="18" ry="6" fill="none" stroke="#a8dadc" stroke-width="1.5" transform="rotate(18 204 64)"/>
+        <circle cx="204" cy="64" r="11" fill="#457b9d"/>
+
+        <!-- Планета Маленького принца -->
+        <ellipse cx="120" cy="176" rx="92" ry="18" fill="none" stroke="#f4d35e" stroke-opacity="0.35" stroke-width="1.5" transform="rotate(-6 120 176)"/>
+        <circle cx="120" cy="178" r="52" fill="url(#princePlanet)"/>
+        <circle cx="96" cy="174" r="8" fill="#8f671b" opacity="0.35"/>
+        <circle cx="144" cy="188" r="10" fill="#785413" opacity="0.3"/>
+
+        <!-- Роза на планете -->
+        <path d="M160 128 Q162 114 160 105" stroke="#52b788" stroke-width="2.5" fill="none"/>
+        <circle cx="160" cy="102" r="7" fill="#e63946"/>
+        <circle cx="157" cy="100" r="3" fill="#ff758f"/>
+
+        <!-- Маленький принц -->
+        <!-- Плащ и ноги -->
+        <path d="M104 114 L126 114 L132 132 L98 132 Z" fill="#2b6cb0"/>
+        <line x1="110" y1="132" x2="108" y2="144" stroke="#f8f4e3" stroke-width="3" stroke-linecap="round"/>
+        <line x1="122" y1="132" x2="124" y2="144" stroke="#f8f4e3" stroke-width="3" stroke-linecap="round"/>
+        <!-- Развевающийся шарф -->
+        <path d="M107 109 Q84 103 68 114 Q58 121 48 116" stroke="#f4d35e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Голова -->
+        <circle cx="115" cy="94" r="14" fill="#ffe5d9"/>
+        <!-- Волосы -->
+        <path d="M101 94 Q103 77 116 77 Q129 77 129 93 Q122 85 114 86 Q106 87 101 94 Z" fill="#f4d35e"/>
+        <!-- Глаза и румянец -->
+        <circle cx="111" cy="95" r="1.5" fill="#0b132b"/>
+        <circle cx="121" cy="95" r="1.5" fill="#0b132b"/>
+        <circle cx="108" cy="99" r="2" fill="#f28482" opacity="0.55"/>
+        <circle cx="124" cy="99" r="2" fill="#f28482" opacity="0.55"/>
+        <!-- Корона -->
+        <path d="M108 78 L106 69 L112 74 L115 66 L118 74 L124 69 L122 78 Z" fill="#f4d35e"/>
+
         <!-- Звёздочки -->
-        <path d="M36 48 L38.5 54 L45 54.5 L40 59 L41.5 65 L36 61.5 L30.5 65 L32 59 L27 54.5 L33.5 54 Z" fill="#f4d35e"/>
-        <path d="M164 42 L166 47 L171 47.5 L167 51 L168.5 56 L164 53 L159.5 56 L161 51 L157 47.5 L162 47 Z" fill="#fae194"/>
-        <circle cx="48" cy="156" r="3" fill="#f4d35e"/>
-        <circle cx="158" cy="148" r="2.5" fill="#fae194"/>
+        <path d="M62 34 L64 39 L69 39.5 L65 43 L66 48 L62 45.5 L58 48 L59 43 L55 39.5 L60 39 Z" fill="#f4d35e"/>
+        <path d="M174 30 L175.5 34 L180 34.5 L176.5 37.5 L177.5 42 L174 39.5 L170.5 42 L171.5 37.5 L168 34.5 L172.5 34 Z" fill="#fae194"/>
       </svg>
     </div>
 
@@ -412,7 +510,6 @@
       одна сияет для нас ярче всех — наш маленький принц»
     </p>
 
-    <!-- Текст приглашения -->
     <section class="card visible">
       <h2>Дорогие родные и друзья!</h2>
       <div class="divider">✦</div>
@@ -426,7 +523,6 @@
       </p>
     </section>
 
-    <!-- Где и когда -->
     <section class="card">
       <h2>Где и когда</h2>
       <div class="divider">✦</div>
@@ -453,7 +549,6 @@
       </a>
     </section>
 
-    <!-- Важные детали: дети и калта -->
     <section class="card">
       <h2>Важные детали вечера</h2>
       <div class="divider">✦</div>
@@ -475,22 +570,20 @@
       </div>
     </section>
 
-    <!-- Подтверждение присутствия -->
     <section class="card">
       <h2>Ждём вашего ответа</h2>
       <div class="divider">✦</div>
-      <p>Напишите ваше имя, и мы с радостью сохраним для вас места за праздничным столом:</p>
+      <p>Напишите ваше имя, и подтверждение сразу откроется в WhatsApp:</p>
       <input id="guest-name" class="rsvp-input" type="text" placeholder="Ваше имя (например: Айгуль и дети)" />
-      <button class="btn" onclick="confirmRSVP()">Подтвердить присутствие</button>
+      <button class="btn" onclick="confirmRSVP()">Подтвердить в WhatsApp</button>
     </section>
 
     <div class="footer">
-      С любовью, семья <span>Адриана</span> ✦
+      С любовью, <span>Иван и Алуа</span> ✦
     </div>
   </main>
 
   <script>
-    // 1. Анимация звёздного неба и падающих звёзд
     const canvas = document.getElementById('stars-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, stars = [], shootingStars = [];
@@ -498,7 +591,7 @@
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      stars = Array.from({ length: 130 }, () => ({
+      stars = Array.from({ length: 140 }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         r: Math.random() * 1.8 + 0.3,
@@ -519,8 +612,6 @@
 
     function draw() {
       ctx.clearRect(0, 0, width, height);
-
-      // Мерцающие звёзды
       for (const s of stars) {
         s.alpha += s.speed;
         if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
@@ -529,8 +620,6 @@
         ctx.fillStyle = `rgba(250, 225, 148, ${s.alpha})`;
         ctx.fill();
       }
-
-      // Падающие звёзды
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
         ctx.beginPath();
@@ -548,7 +637,6 @@
         st.alpha -= 0.022;
         if (st.alpha <= 0) shootingStars.splice(i, 1);
       }
-
       requestAnimationFrame(draw);
     }
 
@@ -557,7 +645,6 @@
     draw();
     setInterval(spawnShootingStar, 4500);
 
-    // 2. Плавное появление карточек при прокрутке
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -566,7 +653,6 @@
 
     document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-    // 3. Нежная колыбельная музыка (Web Audio API — без внешних mp3 файлов)
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimer = null;
@@ -574,7 +660,6 @@
     const musicBtn = document.getElementById('music-toggle');
     const musicLabel = document.getElementById('music-label');
 
-    // Ноты колыбельной (частоты в Гц)
     const melody = [
       [523.25, 0.55], [659.25, 0.55], [783.99, 0.9], [659.25, 0.55],
       [587.33, 0.55], [698.46, 0.55], [880.00, 0.9], [783.99, 0.55],
@@ -624,14 +709,12 @@
       }
     });
 
-    // 4. Подтверждение присутствия в WhatsApp
     function confirmRSVP() {
       const name = document.getElementById('guest-name').value.trim();
       const text = name
         ? `Здравствуйте! С радостью придём на день рождения Адриана (1 годик) в ресторан «Демалыс». От: ${name}`
         : `Здравствуйте! С радостью придём на день рождения Адриана (1 годик) в ресторан «Демалыс»!`;
-      // Замените 77000000000 на ваш номер WhatsApp (без +)
-      const phone = '77000000000';
+      const phone = '77761274494';
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
     }
   </script>
