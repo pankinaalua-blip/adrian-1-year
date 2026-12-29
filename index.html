@@ -294,8 +294,8 @@
 
     .details-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 14px;
       margin-top: 18px;
     }
 
@@ -303,7 +303,7 @@
       background: rgba(11, 19, 43, 0.55);
       border: 1px solid rgba(244, 211, 94, 0.18);
       border-radius: 16px;
-      padding: 18px 14px;
+      padding: 18px 12px;
     }
 
     .detail-icon {
@@ -321,7 +321,7 @@
 
     .detail-value {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--gold-soft);
     }
@@ -518,7 +518,7 @@
         За этот чудесный год он наполнил наш дом смехом, нежностью и настоящим волшебством.
       </p>
       <p>
-        От всей души приглашаем вас разделить с нами этот особенный вечер и вместе отпраздновать
+        От всей души приглашаем вас <strong>10 января 2027 года</strong> разделить с нами этот особенный вечер и вместе отпраздновать
         <strong>первый день рождения</strong> нашего маленького принца!
       </p>
     </section>
@@ -528,6 +528,16 @@
       <div class="divider">✦</div>
       <div class="details-grid">
         <div class="detail-box">
+          <div class="detail-icon">📅</div>
+          <div class="detail-label">Дата</div>
+          <div class="detail-value">10 января 2027</div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-icon">🕔</div>
+          <div class="detail-label">Начало</div>
+          <div class="detail-value">17:00</div>
+        </div>
+        <div class="detail-box">
           <div class="detail-icon">🏛️</div>
           <div class="detail-label">Ресторан</div>
           <div class="detail-value">Демалыс</div>
@@ -536,11 +546,6 @@
           <div class="detail-icon">📍</div>
           <div class="detail-label">Адрес</div>
           <div class="detail-value">ул. Туран, 4</div>
-        </div>
-        <div class="detail-box">
-          <div class="detail-icon">🕔</div>
-          <div class="detail-label">Начало</div>
-          <div class="detail-value">17:00</div>
         </div>
       </div>
 
@@ -712,9 +717,9 @@
     function confirmRSVP() {
       const name = document.getElementById('guest-name').value.trim();
       const text = name
-        ? `Здравствуйте! С радостью придём на день рождения Адриана (1 годик) в ресторан «Демалыс». От: ${name}`
-        : `Здравствуйте! С радостью придём на день рождения Адриана (1 годик) в ресторан «Демалыс»!`;
-      const phone = '77761274494';
+        ? `Здравствуйте! С радостью придём 10 января 2027 на день рождения Адриана (1 годик) в ресторан «Демалыс». От: ${name}`
+        : `Здравствуйте! С радостью придём 10 января 2027 на день рождения Адриана (1 годик) в ресторан «Демалыс»!`;
+      const phone = '77761274497';
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
     }
   </script>
